@@ -31,7 +31,7 @@ export interface ScheduledPost {
 export const scheduledPosts: ScheduledPost[] = [
   // Evening of Dec 21 in Denver and Toronto. The email waits until the client's
   // address in QUOTE_EMAIL is confirmed.
-  { publishAt: "2026-12-22T02:35:00Z", approved: true, holdEmail: true, post: dodgeRam },
+  { publishAt: "2026-12-22T02:35:00Z", approved: true, post: dodgeRam },
   { publishAt: "2026-12-25T13:00:00Z", approved: true, post: corvette },
   { publishAt: "2026-12-29T13:00:00Z", approved: true, post: ceramicLifespan },
   { publishAt: "2027-01-02T13:00:00Z", approved: true, post: ppfCost },
