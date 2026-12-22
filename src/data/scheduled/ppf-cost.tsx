@@ -20,7 +20,7 @@ const faqs: Faq[] = [
 
 export const ppfCost: ScheduledPost["post"] = {
   slug: "paint-protection-film-cost",
-  title: "Paint Protection Film Cost: A 2026 Guide",
+  title: "Paint Protection Film Cost: A 2027 Guide",
   author: samer,
   reviewer: samer,
   categories: ["PPF"],
@@ -45,7 +45,7 @@ export const ppfCost: ScheduledPost["post"] = {
       <p>
         PPF cost depends on how much of the car you cover, the film quality, and other factors. If you
         wish to know more about it, our car detailing specialist will guide you. Let&apos;s look at
-        the paint protection film cost in 2026.
+        the paint protection film cost in 2027.
       </p>
 
       <h2>What Is Paint Protection Film?</h2>
