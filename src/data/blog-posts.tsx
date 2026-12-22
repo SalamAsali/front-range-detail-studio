@@ -26,6 +26,8 @@ export interface BlogPost {
 
 const linkStyle: React.CSSProperties = { color: "#00BCD4", textDecoration: "none" };
 
+/** Published posts. Pages read them through src/lib/posts.ts, which adds the
+ *  scheduled ones from scheduled-posts.ts once their time comes. */
 export const blogPosts: Record<string, BlogPost> = {
   "2025-dodge-ram-1500-etorque-hemi-limited-protected-with-the-front-range-package-centennial-co":
     {
@@ -486,8 +488,3 @@ export const blogPosts: Record<string, BlogPost> = {
       ),
     },
 };
-
-/** Newest first by last update, so a rewritten post returns to the top. */
-export const blogPostList: BlogPost[] = Object.values(blogPosts).sort(
-  (a, b) => Date.parse(b.dateModified) - Date.parse(a.dateModified)
-);

@@ -4,14 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogPostingSchema, BreadcrumbSchema } from "@/components/JsonLd";
-import { blogPosts, blogPostList } from "@/data/blog-posts";
+import { getPost, getPosts } from "@/lib/posts";
 import { authorPath, type Author } from "@/data/authors";
 import { cardDate, formatPostDate } from "@/lib/postDates";
 
 const BASE = "https://frontrangedetailstudio.com";
 
+/* Safety net: a scheduled post appears within the hour even if the daily job
+   that refreshes these pages doesn't run. */
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
-  return Object.keys(blogPosts).map((slug) => ({ slug }));
+  return getPosts().map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -20,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts[slug];
+  const post = getPost(slug);
   if (!post) return {};
 
   const url = `${BASE}/${post.slug}/`;
@@ -58,14 +62,14 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = blogPosts[slug];
+  const post = getPost(slug);
 
   if (!post) {
     notFound();
   }
 
   const url = `${BASE}/${post.slug}/`;
-  const morePosts = blogPostList.filter((p) => p.slug !== post.slug);
+  const morePosts = getPosts().filter((p) => p.slug !== post.slug);
 
   return (
     <div style={{ background: "#000", fontFamily: "'Manrope', sans-serif" }}>
@@ -198,6 +202,14 @@ export default async function BlogPostPage({
                   font-size: clamp(1.3rem, 2vw, 1.6rem);
                   color: #fff;
                   margin: 40px 0 16px;
+                }
+                .blog-content h3 {
+                  font-family: 'Archivo', sans-serif;
+                  font-weight: 700;
+                  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+                  line-height: 1.3;
+                  color: #fff;
+                  margin: 32px 0 12px;
                 }
                 .blog-content p {
                   margin: 0 0 24px;

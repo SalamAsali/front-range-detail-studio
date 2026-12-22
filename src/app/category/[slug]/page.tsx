@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { BreadcrumbSchema } from "@/components/JsonLd";
-import { blogPostList } from "@/data/blog-posts";
+import { getPosts } from "@/lib/posts";
 import { cardDate } from "@/lib/postDates";
 
 const categories: Record<
@@ -34,6 +34,10 @@ const categories: Record<
       "Automotive window tint projects and case studies from Front Range Detail Studio in Englewood, CO.",
   },
 };
+
+/* Safety net: a scheduled post appears within the hour even if the daily job
+   that refreshes these pages doesn't run. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return Object.keys(categories).map((slug) => ({ slug }));
@@ -65,7 +69,7 @@ export default async function CategoryPage({
   const cat = categories[slug];
   if (!cat) notFound();
 
-  const posts = blogPostList.filter((p) =>
+  const posts = getPosts().filter((p) =>
     p.categories.includes(cat.matchLabel)
   );
 

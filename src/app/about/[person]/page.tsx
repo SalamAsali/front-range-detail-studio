@@ -4,11 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbSchema, ProfilePageSchema } from "@/components/JsonLd";
 import { authorPath, authors } from "@/data/authors";
-import { blogPostList } from "@/data/blog-posts";
+import { getPosts } from "@/lib/posts";
 import { cardDate } from "@/lib/postDates";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ person: string }> };
+
+/* Safety net: a scheduled post appears within the hour even if the daily job
+   that refreshes these pages doesn't run. */
+export const revalidate = 3600;
 
 export const dynamicParams = false;
 
@@ -44,7 +48,7 @@ export default async function AuthorPage({ params }: Props) {
   const author = authors.find((a) => a.slug === person);
   if (!author) notFound();
 
-  const posts = blogPostList.filter((p) => p.author.slug === author.slug);
+  const posts = getPosts().filter((p) => p.author.slug === author.slug);
 
   return (
     <div style={{ background: "#000", fontFamily: "'Manrope', sans-serif" }}>

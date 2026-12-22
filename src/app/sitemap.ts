@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { authors, authorPath } from "@/data/authors";
-import { blogPostList } from "@/data/blog-posts";
+import { getPosts } from "@/lib/posts";
 
 /**
  * Every URL ends in a trailing slash to match `trailingSlash: true`. Without
@@ -40,9 +40,14 @@ const routes = [
   { path: "/category/automotive-window-tint/", lastModified: "2026-08-03", priority: 0.4, changeFrequency: "weekly" as const },
 ];
 
+/* Safety net: a scheduled post appears within the hour even if the daily job
+   that refreshes these pages doesn't run. */
+export const revalidate = 3600;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://frontrangedetailstudio.com";
-  const newestPost = blogPostList[0].dateModified.split("T")[0];
+  const posts = getPosts();
+  const newestPost = posts[0].dateModified.split("T")[0];
 
   return [
     ...routes.map((route) => ({
@@ -61,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.4,
     })),
-    ...blogPostList.map((post) => ({
+    ...posts.map((post) => ({
       url: `${baseUrl}/${post.slug}/`,
       lastModified: post.dateModified.split("T")[0],
       changeFrequency: "yearly" as const,

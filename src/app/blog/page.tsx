@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { BreadcrumbSchema } from "@/components/JsonLd";
-import { blogPostList } from "@/data/blog-posts";
+import { getPosts } from "@/lib/posts";
 import { cardDate } from "@/lib/postDates";
 
 const categoryLinks = [
@@ -12,6 +12,10 @@ const categoryLinks = [
   { label: "Ceramic Coating", href: "/category/ceramic-coating" },
   { label: "Automotive Window Tint", href: "/category/automotive-window-tint" },
 ];
+
+/* Safety net: a scheduled post appears within the hour even if the daily job
+   that refreshes these pages doesn't run. */
+export const revalidate = 3600;
 
 export const metadata: Metadata = pageMetadata({
   title: "Blog",
@@ -127,7 +131,7 @@ export default function BlogPage() {
       <section style={{ background: "#0d0d0d", padding: "clamp(56px, 7vw, 96px) 0" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px, 5vw, 56px)" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            {blogPostList.map((post) => (
+            {getPosts().map((post) => (
               <ScrollReveal key={post.slug}>
                 <Link
                   href={`/${post.slug}`}
