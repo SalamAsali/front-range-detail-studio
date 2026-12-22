@@ -23,14 +23,17 @@ import { whatIsPpf } from "./scheduled/what-is-ppf";
 export interface ScheduledPost {
   publishAt: string;
   approved: boolean;
+  /** Publish without the "published" email, until this line is removed. */
+  holdEmail?: boolean;
   post: Omit<BlogPost, "datePublished" | "dateModified">;
 }
 
 export const scheduledPosts: ScheduledPost[] = [
-  // Evening of Dec 21 in Denver and Toronto.
-  { publishAt: "2026-12-22T03:00:00Z", approved: false, post: dodgeRam },
-  { publishAt: "2026-12-25T13:00:00Z", approved: false, post: corvette },
-  { publishAt: "2026-12-29T13:00:00Z", approved: false, post: ceramicLifespan },
-  { publishAt: "2027-01-02T13:00:00Z", approved: false, post: ppfCost },
-  { publishAt: "2027-01-06T13:00:00Z", approved: false, post: whatIsPpf },
+  // Evening of Dec 21 in Denver and Toronto. The email waits until the client's
+  // address in QUOTE_EMAIL is confirmed.
+  { publishAt: "2026-12-22T02:35:00Z", approved: true, holdEmail: true, post: dodgeRam },
+  { publishAt: "2026-12-25T13:00:00Z", approved: true, post: corvette },
+  { publishAt: "2026-12-29T13:00:00Z", approved: true, post: ceramicLifespan },
+  { publishAt: "2027-01-02T13:00:00Z", approved: true, post: ppfCost },
+  { publishAt: "2027-01-06T13:00:00Z", approved: true, post: whatIsPpf },
 ];

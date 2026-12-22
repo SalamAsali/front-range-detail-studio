@@ -3,8 +3,6 @@ import { PostLink } from "@/components/PostLink";
 import { samer } from "../authors";
 import type { ScheduledPost } from "../scheduled-posts";
 
-/* The draft's "before top coat" image is the same photo as the hero, so it is
-   left out: one photo can't be both the before and the after. */
 export const corvette: ScheduledPost["post"] = {
   slug: "2024-corvette-stingray-annual-system-x-ceramic-coating-maintenance-in-denver",
   title: "Glossy Year After Year: How Our Ceramic Coating Is Helping Denver Car Owners",
@@ -122,6 +120,10 @@ export const corvette: ScheduledPost["post"] = {
           How Long Does Ceramic Coating Last?
         </PostLink>
       </p>
+      <Photo
+        src="/images/blog/image-1-1024x576.jpeg"
+        alt="A look at the Corvette before top coat maintenance service."
+      />
       <p>
         Colorado&apos;s climate adds another layer of challenge to maintaining car detailing results.
         With intense UV rays, road salts, and temperature changes, paint protection maintenance is a

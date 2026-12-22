@@ -39,7 +39,12 @@ export async function GET(request: Request) {
   }
 
   const failed: string[] = [];
+  const held: string[] = [];
   for (const entry of due) {
+    if (entry.holdEmail) {
+      held.push(entry.post.slug);
+      continue;
+    }
     try {
       await sendBlogEmail(entry);
     } catch (err) {
@@ -48,6 +53,6 @@ export async function GET(request: Request) {
     }
   }
 
-  console.log("[publish-blogs]", { published, failed });
-  return NextResponse.json({ published, failed }, { status: failed.length ? 500 : 200 });
+  console.log("[publish-blogs]", { published, failed, held });
+  return NextResponse.json({ published, failed, held }, { status: failed.length ? 500 : 200 });
 }
