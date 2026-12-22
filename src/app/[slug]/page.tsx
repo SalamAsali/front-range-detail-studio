@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogPostingSchema, BreadcrumbSchema } from "@/components/JsonLd";
+import { BlogPostingSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 import { getPost, getPosts } from "@/lib/posts";
 import { authorPath, type Author } from "@/data/authors";
 import { cardDate, formatPostDate } from "@/lib/postDates";
@@ -90,6 +90,8 @@ export default async function BlogPostPage({
           { name: post.title, url: `/${post.slug}` },
         ]}
       />
+
+      {post.faqs && <FAQSchema faqs={post.faqs} />}
 
       {/* Hero Image */}
       <section
@@ -226,6 +228,32 @@ export default async function BlogPostPage({
                 .blog-content a {
                   color: #00BCD4;
                   text-decoration: none;
+                }
+                .blog-content .table-scroll {
+                  margin: 0 0 24px;
+                  overflow-x: auto;
+                }
+                .blog-content table {
+                  width: 100%;
+                  min-width: 520px;
+                  border-collapse: collapse;
+                  font-size: 15px;
+                  line-height: 1.5;
+                }
+                .blog-content th, .blog-content td {
+                  padding: 12px 14px;
+                  border: 1px solid rgba(255,255,255,0.12);
+                  text-align: left;
+                  vertical-align: top;
+                }
+                .blog-content th {
+                  font-weight: 700;
+                  color: #fff;
+                  background: rgba(0,188,212,0.12);
+                }
+                .blog-content strong {
+                  font-weight: 700;
+                  color: #fff;
                 }
                 .blog-content figure {
                   margin: 32px 0;

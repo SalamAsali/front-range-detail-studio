@@ -22,6 +22,16 @@ export interface BlogPost {
   heroImage: string;
   heroImageAlt: string;
   content: ReactNode;
+  /** Questions answered in the post, for the FAQ schema. */
+  faqs?: Faq[];
+}
+
+export interface Faq {
+  q: string;
+  /** Plain text for the schema. A blank line starts a new paragraph. */
+  a: string;
+  /** The same answer with links, when it has any. */
+  body?: ReactNode;
 }
 
 const linkStyle: React.CSSProperties = { color: "#00BCD4", textDecoration: "none" };

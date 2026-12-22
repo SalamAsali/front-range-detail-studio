@@ -1,6 +1,9 @@
 import type { BlogPost } from "./blog-posts";
+import { ceramicLifespan } from "./scheduled/ceramic-lifespan";
 import { corvette } from "./scheduled/corvette";
 import { dodgeRam } from "./scheduled/dodge-ram";
+import { ppfCost } from "./scheduled/ppf-cost";
+import { whatIsPpf } from "./scheduled/what-is-ppf";
 
 /**
  * Posts waiting for their day. Nothing here shows on the live site until BOTH
@@ -27,4 +30,7 @@ export const scheduledPosts: ScheduledPost[] = [
   // Evening of Dec 21 in Denver and Toronto.
   { publishAt: "2026-12-22T03:00:00Z", approved: false, post: dodgeRam },
   { publishAt: "2026-12-25T13:00:00Z", approved: false, post: corvette },
+  { publishAt: "2026-12-29T13:00:00Z", approved: false, post: ceramicLifespan },
+  { publishAt: "2027-01-02T13:00:00Z", approved: false, post: ppfCost },
+  { publishAt: "2027-01-06T13:00:00Z", approved: false, post: whatIsPpf },
 ];
