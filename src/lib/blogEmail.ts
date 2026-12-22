@@ -37,9 +37,15 @@ export function buildBlogEmail(entry: ScheduledPost) {
   };
 }
 
-/** The client address is the one the quote form already notifies. */
+/** BLOG_EMAIL sends blog notices somewhere other than quote requests. Without
+ *  it they go where the quote form goes. Keep the address in the hosting
+ *  settings, not here: this repo is public. */
 function recipients() {
-  const client = (process.env.QUOTE_EMAIL || "info@frontrangedetailstudio.com")
+  const client = (
+    process.env.BLOG_EMAIL ||
+    process.env.QUOTE_EMAIL ||
+    "info@frontrangedetailstudio.com"
+  )
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
