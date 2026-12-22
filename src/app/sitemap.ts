@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { authors, authorPath } from "@/data/authors";
 import { blogPostList } from "@/data/blog-posts";
 
 /**
@@ -41,13 +42,24 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://frontrangedetailstudio.com";
+  const newestPost = blogPostList[0].dateModified.split("T")[0];
 
   return [
     ...routes.map((route) => ({
       url: `${baseUrl}${route.path}`,
-      lastModified: route.lastModified,
+      // A new or rewritten post changes the blog page too.
+      lastModified:
+        route.path === "/blog/" && newestPost > route.lastModified
+          ? newestPost
+          : route.lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
+    })),
+    ...authors.map((author) => ({
+      url: `${baseUrl}${authorPath(author)}`,
+      lastModified: "2026-12-21",
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
     })),
     ...blogPostList.map((post) => ({
       url: `${baseUrl}/${post.slug}/`,

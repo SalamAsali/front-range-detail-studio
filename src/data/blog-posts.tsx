@@ -1,13 +1,18 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { samer, type Author } from "./authors";
 
 export interface BlogPost {
   slug: string;
   title: string;
-  date: string;
   datePublished: string;
+  /** Shown as "Last updated" and sets the order of the blog page: a post with
+   *  a newer dateModified moves to the top. Change it for a real rewrite, not
+   *  for a typo fix. */
   dateModified: string;
+  author: Author;
+  reviewer: Author;
   categories: string[];
   tags: string[];
   metaTitle: string;
@@ -27,9 +32,10 @@ export const blogPosts: Record<string, BlogPost> = {
       slug: "2025-dodge-ram-1500-etorque-hemi-limited-protected-with-the-front-range-package-centennial-co",
       title:
         "2025 Dodge Ram 1500 eTorque HEMI Limited Protected with the Front Range Package — Centennial, CO",
-      date: "October 29, 2025",
       datePublished: "2025-10-29T16:52:08-06:00",
       dateModified: "2025-10-29T17:57:16-06:00",
+      author: samer,
+      reviewer: samer,
       categories: ["PPF", "Automotive Window Tint", "Ceramic Coating"],
       tags: ["Dodge Ram", "Evolve", "paint correction", "SunTek", "System X"],
       metaTitle:
@@ -248,9 +254,10 @@ export const blogPosts: Record<string, BlogPost> = {
       slug: "2024-corvette-stingray-annual-system-x-ceramic-coating-maintenance-in-denver",
       title:
         "2024 Corvette Stingray – Annual System X Ceramic Coating Maintenance in Denver",
-      date: "October 29, 2025",
       datePublished: "2025-10-29T15:09:11-06:00",
       dateModified: "2025-10-29T16:26:18-06:00",
+      author: samer,
+      reviewer: samer,
       categories: ["Ceramic Coating", "PPF"],
       tags: ["Chevrolet", "Corvette", "SunTek", "System X"],
       metaTitle:
@@ -480,4 +487,7 @@ export const blogPosts: Record<string, BlogPost> = {
     },
 };
 
-export const blogPostList: BlogPost[] = Object.values(blogPosts);
+/** Newest first by last update, so a rewritten post returns to the top. */
+export const blogPostList: BlogPost[] = Object.values(blogPosts).sort(
+  (a, b) => Date.parse(b.dateModified) - Date.parse(a.dateModified)
+);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { blogPostList } from "@/data/blog-posts";
+import { cardDate } from "@/lib/postDates";
 
 const categoryLinks = [
   { label: "PPF", href: "/category/ppf" },
@@ -200,7 +201,7 @@ export default function BlogPage() {
                         color: "rgba(255,255,255,0.4)",
                       }}
                     >
-                      {post.date}
+                      {cardDate(post)}
                     </p>
                     <hr style={{ width: 48, height: 2, background: "#00BCD4", border: "none", margin: 0 }} />
                     <p

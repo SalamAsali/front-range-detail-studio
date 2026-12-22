@@ -1,4 +1,5 @@
 import { fetchGoogleReviews } from "@/lib/reviews/googlePlaces";
+import { authorPath, type Author } from "@/data/authors";
 import { SiteGraphSchemaClient } from "./SiteGraphSchema";
 
 export const BASE = "https://frontrangedetailstudio.com";
@@ -172,12 +173,46 @@ export function FAQSchema({ faqs }: { faqs: { q: string; a: string }[] }) {
   );
 }
 
+/** The person, not to be confused with `/#person`, which is the business. */
+function personNode(author: Author) {
+  const url = abs(authorPath(author));
+  return {
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: author.name,
+    jobTitle: author.role,
+    url,
+    ...(author.photo && { image: `${BASE}${author.photo}` }),
+    worksFor: { "@id": `${BASE}/#localbusiness` },
+  };
+}
+
+export function ProfilePageSchema({ author }: { author: Author }) {
+  const pageUrl = abs(authorPath(author));
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    mainEntity: personNode(author),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 export function BlogPostingSchema({
   url,
   headline,
   description,
   datePublished,
   dateModified,
+  author,
+  reviewer,
   articleSection,
   image,
 }: {
@@ -186,6 +221,8 @@ export function BlogPostingSchema({
   description: string;
   datePublished: string;
   dateModified: string;
+  author: Author;
+  reviewer: Author;
   articleSection: string;
   image?: string;
 }) {
@@ -200,10 +237,15 @@ export function BlogPostingSchema({
     dateModified,
     articleSection,
     inLanguage: "en-US",
-    author: { "@id": `${BASE}/#person` },
+    author: personNode(author),
     publisher: { "@id": `${BASE}/#person` },
     isPartOf: { "@id": `${pageUrl}#webpage` },
-    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    // reviewedBy belongs to WebPage in schema.org, not to the article itself.
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      reviewedBy: personNode(reviewer),
+    },
     ...(image && {
       image: { "@type": "ImageObject", url: abs(image) },
     }),

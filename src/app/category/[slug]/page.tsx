@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { blogPostList } from "@/data/blog-posts";
+import { cardDate } from "@/lib/postDates";
 
 const categories: Record<
   string,
@@ -253,7 +254,7 @@ export default async function CategoryPage({
                         color: "rgba(255,255,255,0.4)",
                       }}
                     >
-                      {post.date}
+                      {cardDate(post)}
                     </p>
                     <hr
                       style={{

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogPostingSchema, BreadcrumbSchema } from "@/components/JsonLd";
 import { blogPosts, blogPostList } from "@/data/blog-posts";
+import { authorPath, type Author } from "@/data/authors";
+import { cardDate, formatPostDate } from "@/lib/postDates";
 
 const BASE = "https://frontrangedetailstudio.com";
 
@@ -35,6 +37,21 @@ export async function generateMetadata({
   });
 }
 
+function Byline({ label, person }: { label: string; person: Author }) {
+  return (
+    <span>
+      {label}{" "}
+      <Link
+        href={authorPath(person)}
+        style={{ color: "#00BCD4", textDecoration: "none", fontWeight: 600 }}
+      >
+        {person.name}
+      </Link>
+      , {person.role}
+    </span>
+  );
+}
+
 export default async function BlogPostPage({
   params,
 }: {
@@ -58,6 +75,8 @@ export default async function BlogPostPage({
         description={post.excerpt}
         datePublished={post.datePublished}
         dateModified={post.dateModified}
+        author={post.author}
+        reviewer={post.reviewer}
         articleSection={post.categories.join(", ")}
       />
       <BreadcrumbSchema
@@ -136,18 +155,29 @@ export default async function BlogPostPage({
             <div
               style={{
                 display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: 16,
+                flexDirection: "column",
+                gap: 8,
                 marginBottom: 40,
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
-                color: "rgba(255,255,255,0.4)",
+                lineHeight: 1.5,
+                color: "rgba(255,255,255,0.6)",
               }}
             >
-              <time>{post.date}</time>
-              <span style={{ color: "rgba(255,255,255,0.15)" }}>|</span>
-              <span>Front Range Detail Studio</span>
+              <div style={{ display: "flex", flexWrap: "wrap", columnGap: 24, rowGap: 8 }}>
+                <Byline label="Written by" person={post.author} />
+                <Byline label="Reviewed by" person={post.reviewer} />
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", columnGap: 24, rowGap: 8 }}>
+                <span>
+                  Published{" "}
+                  <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time>
+                </span>
+                <span>
+                  Last updated{" "}
+                  <time dateTime={post.dateModified}>{formatPostDate(post.dateModified)}</time>
+                </span>
+              </div>
             </div>
 
             {/* Content */}
@@ -329,7 +359,7 @@ export default async function BlogPostPage({
                             color: "rgba(255,255,255,0.4)",
                           }}
                         >
-                          {mp.date}
+                          {cardDate(mp)}
                         </time>
                       </div>
                     </Link>
