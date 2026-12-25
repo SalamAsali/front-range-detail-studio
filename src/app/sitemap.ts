@@ -62,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...authors.map((author) => ({
       url: `${baseUrl}${authorPath(author)}`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-25",
       changeFrequency: "yearly" as const,
       priority: 0.4,
     })),

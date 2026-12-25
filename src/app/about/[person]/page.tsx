@@ -141,25 +141,27 @@ export default async function AuthorPage({ params }: Props) {
             gap: 44,
           }}
         >
-          <div>
-            <h2 style={h2Style}>About {author.firstName}</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              {author.bio.map((p) => (
-                <p
-                  key={p}
-                  style={{
-                    margin: 0,
-                    fontWeight: 300,
-                    fontSize: "clamp(1rem, 1.3vw, 1.12rem)",
-                    lineHeight: 1.7,
-                    color: "rgba(255,255,255,0.82)",
-                  }}
-                >
-                  {p}
-                </p>
-              ))}
+          {author.story.map((section) => (
+            <div key={section.heading}>
+              <h2 style={h2Style}>{section.heading}</h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+                {section.paragraphs.map((p) => (
+                  <p
+                    key={p}
+                    style={{
+                      margin: 0,
+                      fontWeight: 300,
+                      fontSize: "clamp(1rem, 1.3vw, 1.12rem)",
+                      lineHeight: 1.7,
+                      color: "rgba(255,255,255,0.82)",
+                    }}
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
             </div>
-          </div>
+          ))}
 
           <div>
             <h2 style={h2Style}>At the Studio</h2>

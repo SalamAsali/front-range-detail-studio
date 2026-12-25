@@ -1,3 +1,10 @@
+import { samerStory } from "@/data/samer-story";
+
+export interface StorySection {
+  heading: string;
+  paragraphs: string[];
+}
+
 /**
  * People named on the site. This is the only place a name, role or bio page
  * address is written: bylines, the bio page, its URL, the sitemap and the
@@ -16,7 +23,8 @@ export interface Author {
   initials: string;
   photo?: string;
   metaDescription: string;
-  bio: string[];
+  /** First person story for the bio page, one block per heading. */
+  story: StorySection[];
   credentials: string[];
 }
 
@@ -28,13 +36,9 @@ export const samer: Author = {
   initials: "SK",
   metaDescription:
     "Samer Kassir owns Front Range Detail Studio, a paint protection film, ceramic coating, window tint and vinyl wrap studio in Englewood, CO near Denver.",
-  /* The experience and certification lines describe the studio, because that
-     is what the site states. Don't turn them into personal claims without the
-     client confirming them. */
-  bio: [
-    "Samer Kassir owns Front Range Detail Studio, a paint protection film, ceramic coating, window tint and vinyl wrap studio in Englewood, Colorado.",
-    "The studio has over 15 years of experience in the automotive detailing industry, working on cars, trucks, semi trucks, SUVs, RVs and boats. Installs are done in a climate-controlled studio, by appointment only.",
-  ],
+  story: samerStory,
+  /* These lines describe the studio, because that is what the site states.
+     Don't turn them into personal claims without the client confirming them. */
   credentials: [
     "Over 15 years in the automotive detailing industry",
     "Certified SunTek installer",
